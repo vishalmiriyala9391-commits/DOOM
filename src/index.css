@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-dark: #020503;
+    --bg-card: #040c07;
+    --bg-inner: #07170e;
+    --neon-green: #00ff88;
+    --emerald-glow: #00f076;
+    --royal-gold: #d4af37;
+    --gold-light: #fced95;
+    --border-dark: #122b1d;
+    --border-green: #00f076;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: #e4f0ea;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(0, 240, 118, 0.08) 0%, transparent 60%),
+      radial-gradient(circle at 10% 40%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(0, 240, 118, 0.05) 0%, transparent 50%),
+      linear-gradient(rgba(0, 255, 136, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 136, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  }
+
+  /* Custom Sleek Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #020704;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #153b26;
+    border-radius: 4px;
+    border: 1px solid #00f076;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00ff88;
+  }
+}
+
+/* Master Glassmorphism Cards */
+.screen-box {
+  background: linear-gradient(145deg, rgba(4, 12, 7, 0.95), rgba(2, 6, 4, 0.98));
+  border: 1px solid rgba(0, 240, 118, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 240, 118, 0.12);
+  border-radius: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.screen-box:hover {
+  border-color: rgba(0, 255, 136, 0.65);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 240, 118, 0.25);
+}
+
+.inner-box {
+  background: rgba(6, 18, 11, 0.75);
+  border: 1px solid rgba(0, 240, 118, 0.2);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.inner-box:hover {
+  border-color: rgba(0, 255, 136, 0.45);
+  background: rgba(8, 24, 15, 0.85);
+}
+
+/* Solid Buttons with High-Glow */
+.btn-green-solid {
+  background: linear-gradient(135deg, #00f076, #00c960);
+  color: #020704;
+  font-weight: 800;
+  border-radius: 8px;
+  box-shadow: 0 0 16px rgba(0, 240, 118, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-green-solid:hover {
+  background: linear-gradient(135deg, #26ff96, #00f076);
+  box-shadow: 0 0 24px rgba(0, 240, 118, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.btn-green-solid:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 10px rgba(0, 240, 118, 0.4);
+}
+
+.btn-green-outline {
+  background: rgba(4, 14, 8, 0.85);
+  color: #00ff88;
+  border: 1px solid #00f076;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 240, 118, 0.15);
+  transition: all 0.2s ease;
+}
+
+.btn-green-outline:hover {
+  background: rgba(0, 240, 118, 0.15);
+  border-color: #00ff88;
+  box-shadow: 0 0 18px rgba(0, 240, 118, 0.35);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Advanced Micro-Animations */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.04); }
+}
+
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes laser-sweep {
+  0% { top: 10%; opacity: 0.8; }
+  50% { top: 85%; opacity: 1; }
+  100% { top: 10%; opacity: 0.8; }
+}
+
+@keyframes eq-bounce-1 { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+@keyframes eq-bounce-2 { 0%, 100% { height: 16px; } 50% { height: 6px; } }
+@keyframes eq-bounce-3 { 0%, 100% { height: 8px; } 50% { height: 22px; } }
+@keyframes eq-bounce-4 { 0%, 100% { height: 20px; } 50% { height: 10px; } }
+@keyframes eq-bounce-5 { 0%, 100% { height: 6px; } 50% { height: 16px; } }
+
+@keyframes cyber-hud-scan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+.animate-spin-slow { animation: spin-slow 16s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 20s linear infinite; }
+.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+.radar-spinner { animation: radar-sweep 3s linear infinite; }
+.laser-scanner { animation: laser-sweep 2.2s ease-in-out infinite; }
+
+.eq-1 { animation: eq-bounce-1 0.7s ease-in-out infinite; }
+.eq-2 { animation: eq-bounce-2 0.9s ease-in-out infinite; }
+.eq-3 { animation: eq-bounce-3 0.6s ease-in-out infinite; }
+.eq-4 { animation: eq-bounce-4 0.8s ease-in-out infinite; }
+.eq-5 { animation: eq-bounce-5 0.75s ease-in-out infinite; }
+
+/* Glowing neon circuit border */
+.hud-corner-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #00ff88;
+  border-left: 2px solid #00ff88;
+}
+.hud-corner-tr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #00ff88;
+  border-right: 2px solid #00ff88;
+}
+.hud-corner-bl {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #00ff88;
+  border-left: 2px solid #00ff88;
+}
+.hud-corner-br {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #00ff88;
+  border-right: 2px solid #00ff88;
+}
